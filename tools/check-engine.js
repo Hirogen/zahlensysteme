@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* check-engine.js – Schnelltest der Rechen-Engines (zahlen.js, mathe.js, terme.js, zeiten.js).
+/* check-engine.js – Schnelltest der Engines (zahlen.js, mathe.js, terme.js, zeiten.js, vokabeln.js).
    Aufruf:  node tools/check-engine.js        → Exit-Code 1 bei einem Fehler.
    1) Einzelfälle: bekannte Ein-/Ausgaben pro Engine.
    2) Generatoren: jede GEN-Art × mehrere Seeds erzeugt eine Aufgabe ohne Fehler,
@@ -13,6 +13,7 @@ const Z = R('assets/zahlen.js');
 const M = R('mathe/sa1/assets/mathe.js');
 const T = R('mathe/ahs4-sa1/assets/terme.js');
 const D = R('deutsch/zeiten/assets/zeiten.js');
+const E4 = R('englisch/more4-vokabeln/assets/vokabeln.js');
 
 let fails = 0, passes = 0;
 function test(name, fn) {
@@ -80,6 +81,42 @@ test('Zeiten.check', () => {
   assert.equal(D.check(t, 'Wir bauten ein Baumhaus.').ok, false);
   assert.equal(D.check(t, '').invalid, true);
 });
+test('Vokabeln: jedes Wort genau einmal in den Lückentexten', () => {
+  const used = {};
+  let gaps = 0;
+  for (const t of E4.TEXTS) for (const g of E4.parsed(t.id).gaps) { used[g.lemma] = (used[g.lemma] || 0) + 1; gaps++; }
+  assert.equal(E4.TEXTS.length, 10);
+  assert.equal(gaps, E4.VOCAB.length);
+  for (const v of E4.VOCAB) assert.equal(used[v.en], 1, v.en);
+});
+test('Vokabeln: Lücken und Wortkasten', () => {
+  for (const t of E4.TEXTS) {
+    const p = E4.parsed(t.id);
+    assert.equal(json(E4.bank(t.id).slice().sort()), json(p.gaps.map(g => g.bank).sort()));
+    for (const g of p.gaps) {
+      assert.ok(E4.compare(g.answers, g.answer).ok, t.id + ' ' + g.answer);
+      assert.ok(E4.sentence(t.id, g.i).includes('_____'), t.id + ' Satz ' + g.i);
+      // kein anderes Wort desselben Kastens darf in dieser Lücke als richtig gelten
+      for (const o of p.gaps) if (o !== g) assert.ok(!E4.compare(g.answers, o.answer).ok, t.id + ': ' + o.answer + ' passt auch in Lücke ' + (g.i + 1));
+    }
+  }
+});
+test('Vokabeln.compare', () => {
+  assert.equal(E4.compare(['jewellery', 'jewelry'], ' Jewelry ').ok, true);
+  assert.equal(E4.compare(['New Year’s Eve'], "new year's eve").ok, true);
+  assert.equal(E4.compare(['ever-growing'], 'ever growing').ok, true);
+  assert.equal(E4.compare(['warned'], 'to warned').ok, true); // "to" davor stört nicht
+  assert.equal(E4.compare(['suspicious'], 'suspicous').close, true);
+  assert.equal(E4.compare(['gang'], 'bar').close, false);
+  assert.equal(E4.compare(['gang'], '').invalid, true);
+});
+test('Vokabeln.accepted', () => {
+  const v = en => E4.VOCAB.find(x => x.en === en);
+  assert.ok(E4.accepted(v('scam')).includes('fraud')); // gleiche Übersetzung
+  assert.ok(E4.accepted(v('to warn sb. about sth.')).includes('to warn'));
+  assert.ok(E4.accepted(v('AI (artificial intelligence)')).includes('artificial intelligence'));
+  assert.ok(E4.accepted(v('data (pl)')).includes('data'));
+});
 
 /* ---------- 2) Generatoren ---------- */
 /* Eingabe, die die gespeicherte Lösung so tippt, wie ein Schüler es täte.
@@ -90,8 +127,9 @@ const INPUT = {
   Mathe: t => t.mode === 'choice' ? t.correct : t.mode === 'num' ? qStr(t.ans) : null,
   Terme: t => t.mode === 'choice' ? t.correct : t.mode === 'multi' ? t.correct : t.mode === 'num' ? qStr(t.ans) : null,
   Zeiten: t => strip(t.answers[0]),
+  Vokabeln: t => t.choices ? t.correct : t.answers[0],
 };
-const ENGINES = { Zahlen: Z, Mathe: M, Terme: T, Zeiten: D };
+const ENGINES = { Zahlen: Z, Mathe: M, Terme: T, Zeiten: D, Vokabeln: E4 };
 const SEEDS = [1, 2, 3, 101, 202, 303, 404, 777];
 let roundTrips = 0;
 for (const [name, E] of Object.entries(ENGINES)) {

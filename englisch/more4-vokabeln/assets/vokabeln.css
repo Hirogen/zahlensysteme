@@ -1,0 +1,42 @@
+/* Ergänzung zu ../../assets/style.css – Lückentexte und Vokabeltabellen. */
+input.txt { font-family: var(--sans); }
+
+/* Wortkasten */
+.bank { display: flex; flex-wrap: wrap; gap: .4rem .5rem; border: 1px solid var(--rule); border-radius: 10px; padding: .7rem .8rem; margin: .4rem 0 1rem; background: var(--bg); }
+.bank span { font: 600 .95rem var(--sans); border: 1px solid var(--rule); background: var(--paper); border-radius: 6px; padding: .15rem .55rem; white-space: nowrap; }
+.bank span.used { text-decoration: line-through; color: var(--muted); opacity: .55; }
+@media (min-width: 700px) { .lt .bank { position: sticky; top: 0; z-index: 2; box-shadow: 0 4px 8px -6px rgba(0,0,0,.35); } }
+
+/* Lückentext */
+.lt-body { font: 1.12rem/2.5 var(--serif); margin: .4rem 0 1rem; }
+.lt-body .g { white-space: nowrap; }
+.lt-body sup { font: 600 .68rem var(--sans); color: var(--accent); margin-right: .15rem; }
+.lt-body input { font: 600 1rem var(--sans); padding: .2rem .4rem; border: 0; border-bottom: 2px solid var(--ink); border-radius: 4px 4px 0 0; background: var(--bg); max-width: 100%; }
+.lt-body input.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.lt-body input.bad { border-color: var(--bad); background: var(--bad-soft); }
+.lt-body input.close { border-color: #c77700; background: #fbefd9; color: #1d1d1b; }
+.lt-body input.shown { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.lt-body small { font: .8rem var(--sans); color: var(--muted); margin-left: .3rem; white-space: normal; }
+.lt-close { color: #c77700; font-weight: 700; }
+.lt-wrong { margin: .3rem 0; padding-left: 1.2rem; }
+
+/* Vokabeltabelle */
+table.voctab { width: 100%; font: .98rem/1.4 var(--sans); }
+table.voctab td { padding: .35rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.voctab td.en { font-weight: 600; width: 42%; }
+table.voctab td.ref { color: var(--muted); font-size: .8rem; white-space: nowrap; text-align: right; width: 4rem; }
+table.voctab.hide-de tr, table.voctab.hide-en tr { cursor: pointer; }
+table.voctab.hide-de tr:not(.open) td.de, table.voctab.hide-en tr:not(.open) td.en { color: transparent; background: repeating-linear-gradient(135deg, var(--rule) 0 6px, transparent 6px 12px); user-select: none; }
+details.box > summary { cursor: pointer; font: 600 1rem var(--sans); }
+
+/* Druckblätter */
+.blatt h2 small { font: 600 .75rem var(--sans); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-left: .4rem; }
+.lt-print { line-height: 2.3; }
+.pg { white-space: nowrap; }
+.pg sup { font: 600 .65rem var(--sans); color: var(--accent); }
+.pg i { display: inline-block; border-bottom: 1px solid var(--ink); height: 1.1em; vertical-align: baseline; }
+.loes .l { white-space: nowrap; margin-right: .5rem; }
+.loes sup { color: var(--accent); font: 600 .65rem var(--sans); }
+
+@media print { table.voctab { break-inside: auto; } }
+.ueb [hidden] { display: none !important; }

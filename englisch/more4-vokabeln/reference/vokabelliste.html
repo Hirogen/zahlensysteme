@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vokabelliste MORE! 4, Unit 2 und 7</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../assets/vokabeln.css">
+<style>
+  main { max-width: 52rem; }
+  @media print {
+    @page { size: A4; margin: 11mm; }
+    body { font-size: 9pt; }
+    h1 { font-size: 16pt; margin: 0 0 1mm; }
+    h2 { font-size: 11pt; margin: 3mm 0 1.5mm; padding-top: 1.5mm; }
+    .voc { columns: 2; column-gap: 8mm; }
+    table.voctab { font-size: 8.4pt; line-height: 1.25; }
+    table.voctab td { padding: .55mm 1.2mm; }
+    table.voctab td.ref { width: 9mm; font-size: 6.8pt; }
+    table.voctab tr { break-inside: avoid; }
+    .u7 { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="crumbs no-print"><a href="../index.html">MORE! 4 Vokabeln</a> › Vokabelliste</p>
+<h1>Vokabelliste MORE! 4 · Unit 2 und Unit 7</h1>
+<p class="muted" style="font-family:var(--sans);margin:.2rem 0 0">Rechts steht, bei welcher Übung im Student’s Book das Wort vorkommt (TT = Teen Talk, G = Grammar, WB = Workbook). <span class="no-print">Tipp: eine Spalte abdecken und sich selbst abfragen.</span><span class="print-only"> Auf Papier: Blatt in der Mitte der Spalte falten oder eine Seite mit einem Heft abdecken.</span></p>
+
+<h2>Unit 2 · <span lang="en">Cybercrime on the rise</span></h2>
+<div id="u2"></div>
+
+<h2 class="u7">Unit 7 · <span lang="en">Adventures in Australia</span></h2>
+<div id="u7"></div>
+
+<div class="nav no-print"><a href="../index.html">← Übersicht</a><a href="lueckentexte.html">Lückentexte zum Ausdrucken →</a></div>
+</main>
+<style>.print-only { display: none; } @media print { .print-only { display: inline; } }</style>
+<script src="../assets/vokabeln.js"></script>
+<script src="../assets/luecken.js"></script>
+<script>
+Luecken.vocab(document.getElementById('u2'), { unit: 2, ref: true });
+Luecken.vocab(document.getElementById('u7'), { unit: 7, ref: true });
+</script>
+</body>
+</html>

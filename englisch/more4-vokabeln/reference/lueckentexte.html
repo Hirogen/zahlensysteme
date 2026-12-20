@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lückentexte MORE! 4, Unit 2 und 7</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../assets/vokabeln.css">
+<style>
+  main { max-width: 50rem; }
+  .blatt { margin-top: 2rem; }
+  @media print {
+    @page { size: A4; margin: 14mm 15mm; }
+    body { font-size: 11pt; }
+    h1 { font-size: 17pt; margin: 0 0 2mm; }
+    .blatt { break-before: page; margin-top: 0; }
+    .blatt:first-child { break-before: auto; margin-top: 4mm; }
+    .blatt h2 { border-top: 0; padding-top: 0; margin: 0 0 3mm; font-size: 14pt; }
+    .bank { background: none; padding: 2.5mm; gap: 1.5mm 2mm; margin-bottom: 4mm; }
+    .bank span { font-size: 10pt; padding: .4mm 2mm; }
+    .lt-print { line-height: 2.55; hyphens: none; text-align: left; }
+    .loes p { font: 9.5pt/1.5 var(--sans); margin: 0 0 2.5mm; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="crumbs no-print"><a href="../index.html">MORE! 4 Vokabeln</a> › Lückentexte zum Ausdrucken</p>
+<h1>Lückentexte MORE! 4 · Unit 2 und Unit 7</h1>
+<p class="muted" style="font-family:var(--sans)">Zehn Texte, in jedem 15 bis 17 Lücken. Setze die Wörter aus dem Kasten ein – jedes passt genau einmal. Streiche verwendete Wörter durch. Die Lösungen stehen auf der letzten Seite: erst nachschauen, wenn der ganze Text fertig ist.</p>
+<p class="muted" style="font-family:var(--sans)">Name: ____________________ &nbsp; Datum: ____________</p>
+<p class="hint no-print">Zum Drucken: <a href="lueckentexte.pdf">PDF öffnen</a> (ein Text pro Seite, Lösungen am Schluss).</p>
+
+<div id="sheets"></div>
+
+<div class="nav no-print"><a href="../index.html">← Übersicht</a><a href="vokabelliste.html">Vokabelliste →</a></div>
+</main>
+<script src="../assets/vokabeln.js"></script>
+<script src="../assets/luecken.js"></script>
+<script>Luecken.sheet(document.getElementById('sheets'));</script>
+</body>
+</html>
